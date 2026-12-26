@@ -5,6 +5,7 @@ import { nikah } from "@/lib/wedding";
 
 function activate(main: HTMLElement, sound: HTMLButtonElement | null) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const phone = matchMedia("(max-width: 760px)");
   const runway = main.querySelector<HTMLElement>(".runway")!;
   const stage = main.querySelector<HTMLElement>(".stage")!;
   const rail = main.querySelector<HTMLElement>(".rail")!;
@@ -51,7 +52,7 @@ function activate(main: HTMLElement, sound: HTMLButtonElement | null) {
   }
 
   // Convert vertical travel over the pinned section to three centered cards.
-  // On short screens and in reduced-motion mode the row uses native swipe instead.
+  // Phones, short screens, and reduced-motion mode use native horizontal swipe instead.
   const clamp = (n: number) => Math.min(1, Math.max(0, n));
   function render() {
     ticking = false;
@@ -74,7 +75,7 @@ function activate(main: HTMLElement, sound: HTMLButtonElement | null) {
     pin = Math.max(12, (innerHeight - h) / 2);
     distance = rail.scrollWidth - rail.clientWidth;
     travel =
-      !reduce.matches && innerHeight > h + 32 && distance > 10
+      !reduce.matches && !phone.matches && innerHeight > h + 32 && distance > 10
         ? Math.max(distance * 1.31, innerHeight * 0.95)
         : 0;
     runway.classList.toggle("pinned", travel > 0);
@@ -85,7 +86,7 @@ function activate(main: HTMLElement, sound: HTMLButtonElement | null) {
   function choose(step: number) {
     const current = Math.round((2 * rail.scrollLeft) / Math.max(1, distance));
     const next = Math.max(0, Math.min(cards.length - 1, current + step));
-    if (!travel) rail.scrollLeft = (next * distance) / 2;
+    if (!travel) rail.scrollTo({ left: (next * distance) / 2, behavior: reduce.matches ? "auto" : "smooth" });
     else {
       const y = scrollY + runway.getBoundingClientRect().top - pin;
       window.scrollTo({ top: y + [0, 0.45, 0.91][next] * travel, behavior: "smooth" });
@@ -122,6 +123,7 @@ function activate(main: HTMLElement, sound: HTMLButtonElement | null) {
   window.addEventListener("scroll", schedule, { passive: true, signal });
   window.addEventListener("resize", size, { signal });
   reduce.addEventListener?.("change", size, { signal });
+  phone.addEventListener?.("change", size, { signal });
   document.fonts.ready.then(() => {
     if (!signal.aborted) size();
   });

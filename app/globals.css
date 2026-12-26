@@ -671,6 +671,9 @@ html:has(dialog[open]) {
   margin-top: 38px;
   padding: 8px max(0px, calc((100% - var(--card)) / 2)) 34px;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(0px, calc((100% - var(--card)) / 2));
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   --card: min(31vw, 460px);
 }
 .rail::-webkit-scrollbar {
@@ -1237,10 +1240,14 @@ dialog button:disabled {
   .families {
     padding: 64px 4% 92px;
   }
-  .rail {
+  .rail,
+  .live .pinned .rail {
     --card: min(78vw, 365px);
     gap: 14px;
     padding-bottom: 20px;
+    scroll-snap-type: x mandatory;
+    overflow-x: auto;
+    touch-action: pan-x pan-y;
   }
   .event {
     min-height: 315px;
