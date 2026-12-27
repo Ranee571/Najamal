@@ -95,23 +95,23 @@ export default function Page() {
               marriage.
             </p>
             <h1 className="names">
-              <span className="first">{bride.name}</span> <span className="amp">&amp;</span>{" "}
-              <span className="last">{groom.name}</span>
+              <span className="first">{groom.name}</span> <span className="amp">&amp;</span>{" "}
+              <span className="last">{bride.name}</span>
             </h1>
           </div>
         </section>
         <section className="paper families">
-          <h2 className="reveal">Meet the Bride &amp; Groom</h2>
+          <h2 className="reveal">Meet the Groom &amp; Bride</h2>
           <p className="lead reveal">Two families, one beautiful beginning.</p>
           <div className="ornament reveal" aria-hidden="true">
             <span>✷</span>
           </div>
           <div className="duo">
-            <Family person={bride} />
+            <Family person={groom} />
             <div className="ornament reveal" aria-hidden="true">
               <span>✷</span>
             </div>
-            <Family person={groom} />
+            <Family person={bride} />
           </div>
         </section>
         <section className="paper festivities">
@@ -202,11 +202,11 @@ export default function Page() {
             <span>✷</span>
           </div>
           <div className="contacts">
-            <Contact person={bride} />
+            <Contact person={groom} />
             <div className="ornament reveal" aria-hidden="true">
               <span>✷</span>
             </div>
-            <Contact person={groom} />
+            <Contact person={bride} />
           </div>
         </section>
         <footer aria-label="A closing prayer">

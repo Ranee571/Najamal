@@ -3,7 +3,7 @@ export const groom = {
   father: "Abdul Gafoor",
   mother: "Najeeba",
   family: "Chathooth House, Podhuvachery",
-  siblings: "Najila & her husband Shammas",
+  siblings: "Najla & her husband Shammas",
   assistancePhone: "",
 };
 
